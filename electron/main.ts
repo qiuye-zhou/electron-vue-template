@@ -249,7 +249,9 @@ ipcMain.handle(
         fs.writeFileSync(result.filePath, content, 'utf8')
         return result.filePath
       } catch (error) {
-        throw new Error(`保存文件失败: ${(error as Error).message}`)
+        throw new Error(`保存文件失败: ${(error as Error).message}`, {
+          cause: error,
+        })
       }
     }
     return null
